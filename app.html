@@ -1,0 +1,591 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Basketball Shooting Simulator</title>
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: 'Segoe UI', Arial, sans-serif;
+            background-color: #eef1f5;
+            color: #222222;
+        }
+
+        /* Navigation */
+        nav {
+            background-color: #111111;
+            color: white;
+            padding: 20px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        nav h2 {
+            color: #f5a623;
+            margin: 0;
+            letter-spacing: 2px;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+        }
+
+        /* Main Heading */
+        .hero {
+            background: linear-gradient(135deg, #142d4e, #31577d);
+            color: white;
+            text-align: center;
+            padding: 65px 20px;
+        }
+
+        .hero h1 {
+            font-size: 42px;
+            margin: 10px;
+        }
+
+        .hero p {
+            color: #dce6f1;
+        }
+
+        /* Main Container */
+        .container {
+            max-width: 1000px;
+            margin: 45px auto;
+            padding: 0 20px;
+        }
+
+        .simulator {
+            background-color: white;
+            border-radius: 12px;
+            padding: 35px;
+            box-shadow: 0 5px 25px rgba(0,0,0,0.08);
+        }
+
+        .simulator h2 {
+            color: #183653;
+        }
+
+        /* Controls */
+        .control-group {
+            margin: 25px 0;
+        }
+
+        label {
+            display: block;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        select, input {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #cccccc;
+            border-radius: 6px;
+            font-size: 16px;
+        }
+
+        input[type="range"] {
+            padding: 0;
+            accent-color: #e99b20;
+        }
+
+        .range-value {
+            color: #c27b08;
+            font-weight: bold;
+        }
+
+        /* Buttons */
+        button {
+            border: none;
+            border-radius: 6px;
+            padding: 15px 25px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .shoot-button {
+            background-color: #f5a623;
+            color: #111111;
+            width: 100%;
+        }
+
+        .shoot-button:hover {
+            background-color: #d98b12;
+            transform: translateY(-2px);
+        }
+
+        .reset-button {
+            background-color: #e1e5ea;
+            color: #222222;
+            width: 100%;
+            margin-top: 12px;
+        }
+
+        /* Scoreboard */
+        .scoreboard {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 12px;
+            margin-top: 35px;
+        }
+
+        .stat {
+            background-color: #182b40;
+            color: white;
+            text-align: center;
+            padding: 20px 10px;
+            border-radius: 8px;
+        }
+
+        .stat h3 {
+            font-size: 28px;
+            margin: 0;
+            color: #f5a623;
+        }
+
+        .stat p {
+            margin-bottom: 0;
+            font-size: 13px;
+        }
+
+        /* Result */
+        .result {
+            margin-top: 30px;
+            padding: 25px;
+            background-color: #f3f5f7;
+            border-radius: 8px;
+            text-align: center;
+            display: none;
+        }
+
+        .result h2 {
+            color: #183653;
+        }
+
+        .shot-history {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 7px;
+            justify-content: center;
+            margin-top: 20px;
+        }
+
+        .shot {
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            font-size: 12px;
+        }
+
+        .made {
+            background-color: #23945d;
+        }
+
+        .missed {
+            background-color: #c44747;
+        }
+
+        /* Footer */
+        footer {
+            background-color: #111111;
+            color: white;
+            text-align: center;
+            padding: 30px;
+            margin-top: 50px;
+        }
+
+        footer a {
+            color: #f5a623;
+            text-decoration: none;
+        }
+
+        /* Mobile */
+        @media (max-width: 650px) {
+
+            .scoreboard {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .hero h1 {
+                font-size: 30px;
+            }
+
+            .simulator {
+                padding: 20px;
+            }
+
+        }
+
+    </style>
+</head>
+
+
+<body>
+
+    <!-- Navigation -->
+    <nav>
+
+        <h2>SHOOTER LAB</h2>
+
+        <a href="scratch.html">← Back to Basketball Lab</a>
+
+    </nav>
+
+
+    <!-- Hero -->
+    <header class="hero">
+
+        <p>BASKETBALL PERFORMANCE CHALLENGE</p>
+
+        <h1>THE SHOOTING SIMULATOR</h1>
+
+        <p>
+            Choose your settings, take your shots,
+            and see how well you can shoot.
+        </p>
+
+    </header>
+
+
+    <!-- Simulator -->
+    <main class="container">
+
+        <div class="simulator">
+
+            <h2>Configure Your Shooting Session</h2>
+
+            <p>
+                Adjust your settings below and see how you perform.
+                Every session is simulated using probability.
+            </p>
+
+
+            <!-- Shooting Distance -->
+            <div class="control-group">
+
+                <label for="distance">Shooting Distance</label>
+
+                <select id="distance">
+
+                    <option value="close">Close Range</option>
+
+                    <option value="mid">Mid Range</option>
+
+                    <option value="three">Three Point Line</option>
+
+                    <option value="deep">Deep Three</option>
+
+                </select>
+
+            </div>
+
+
+            <!-- Number of Shots -->
+            <div class="control-group">
+
+                <label for="attempts">Number of Shots</label>
+
+                <select id="attempts">
+
+                    <option value="10">10 Shots</option>
+
+                    <option value="25" selected>25 Shots</option>
+
+                    <option value="50">50 Shots</option>
+
+                    <option value="100">100 Shots</option>
+
+                </select>
+
+            </div>
+
+
+            <!-- Shooting Ability -->
+            <div class="control-group">
+
+                <label for="ability">
+                    Your Shooting Ability:
+                    <span class="range-value" id="abilityValue">60%</span>
+                </label>
+
+                <input
+                    type="range"
+                    id="ability"
+                    min="10"
+                    max="95"
+                    value="60"
+                >
+
+                <p>
+                    This represents your baseline shooting ability.
+                    Longer shots will be more difficult.
+                </p>
+
+            </div>
+
+
+            <!-- Buttons -->
+            <button class="shoot-button" onclick="simulateShooting()">
+                START SHOOTING SESSION
+            </button>
+
+            <button class="reset-button" onclick="resetSimulator()">
+                RESET SIMULATOR
+            </button>
+
+
+            <!-- Scoreboard -->
+            <div class="scoreboard">
+
+                <div class="stat">
+                    <h3 id="makes">0</h3>
+                    <p>MAKES</p>
+                </div>
+
+                <div class="stat">
+                    <h3 id="misses">0</h3>
+                    <p>MISSES</p>
+                </div>
+
+                <div class="stat">
+                    <h3 id="percentage">0%</h3>
+                    <p>ACCURACY</p>
+                </div>
+
+                <div class="stat">
+                    <h3 id="streak">0</h3>
+                    <p>BEST STREAK</p>
+                </div>
+
+            </div>
+
+
+            <!-- Results -->
+            <div class="result" id="result">
+
+                <h2 id="resultTitle">Shooting Results</h2>
+
+                <p id="resultMessage"></p>
+
+                <h3>Shot-by-Shot Results</h3>
+
+                <p>
+                    <span style="color:#23945d;">● Made Shot</span>
+                    &nbsp;&nbsp;
+                    <span style="color:#c44747;">● Missed Shot</span>
+                </p>
+
+                <div class="shot-history" id="shotHistory"></div>
+
+            </div>
+
+        </div>
+
+    </main>
+
+
+    <!-- Footer -->
+    <footer>
+
+        <p>THE BASKETBALL LAB</p>
+
+        <p>Created by Bjorn Schwartz</p>
+
+        <a href="scratch.html">Return to Basketball Lab</a>
+
+    </footer>
+
+
+    <!-- JavaScript -->
+    <script>
+
+        const abilitySlider = document.getElementById("ability");
+
+        abilitySlider.addEventListener("input", function() {
+
+            document.getElementById("abilityValue").textContent =
+                this.value + "%";
+
+        });
+
+
+        function simulateShooting() {
+
+            const distance =
+                document.getElementById("distance").value;
+
+            const attempts =
+                Number(document.getElementById("attempts").value);
+
+            const ability =
+                Number(document.getElementById("ability").value);
+
+
+            // Distance affects shooting probability.
+            const distancePenalty = {
+
+                close: 0,
+                mid: 12,
+                three: 25,
+                deep: 38
+
+            };
+
+
+            let probability =
+                Math.max(2, Math.min(98,
+                    ability - distancePenalty[distance]
+                ));
+
+
+            let makes = 0;
+            let misses = 0;
+            let currentStreak = 0;
+            let bestStreak = 0;
+
+            let history = "";
+
+
+            // Simulate every shot.
+            for (let i = 0; i < attempts; i++) {
+
+                const randomNumber = Math.random() * 100;
+
+                if (randomNumber < probability) {
+
+                    makes++;
+
+                    currentStreak++;
+
+                    bestStreak = Math.max(
+                        bestStreak,
+                        currentStreak
+                    );
+
+                    history +=
+                        '<div class="shot made" title="Made shot">✓</div>';
+
+                } else {
+
+                    misses++;
+
+                    currentStreak = 0;
+
+                    history +=
+                        '<div class="shot missed" title="Missed shot">X</div>';
+
+                }
+
+            }
+
+
+            // Calculate shooting percentage.
+            const percentage =
+                Math.round((makes / attempts) * 100);
+
+
+            // Update scoreboard.
+            document.getElementById("makes").textContent = makes;
+
+            document.getElementById("misses").textContent = misses;
+
+            document.getElementById("percentage").textContent =
+                percentage + "%";
+
+            document.getElementById("streak").textContent =
+                bestStreak;
+
+
+            // Show shooting results.
+            document.getElementById("shotHistory").innerHTML =
+                history;
+
+            document.getElementById("result").style.display = "block";
+
+
+            // Give the player feedback.
+            let message = "";
+
+            if (percentage >= 70) {
+
+                message = "Excellent shooting! You're on fire.";
+
+            } else if (percentage >= 50) {
+
+                message = "Solid shooting session! Keep working.";
+
+            } else if (percentage >= 35) {
+
+                message = "Not bad! Keep practicing your mechanics.";
+
+            } else {
+
+                message = "Back to the gym! Every great shooter practices.";
+
+            }
+
+
+            document.getElementById("resultTitle").textContent =
+                percentage + "% SHOOTING";
+
+            document.getElementById("resultMessage").textContent =
+                "You made " + makes + " out of " + attempts +
+                " shots. " + message;
+
+            
+            // Bring results into view.
+            document.getElementById("result").scrollIntoView({
+                behavior: "smooth",
+                block: "nearest"
+            });
+
+        }
+
+
+        function resetSimulator() {
+
+            document.getElementById("makes").textContent = 0;
+
+            document.getElementById("misses").textContent = 0;
+
+            document.getElementById("percentage").textContent = "0%";
+
+            document.getElementById("streak").textContent = 0;
+
+            document.getElementById("result").style.display = "none";
+
+            document.getElementById("shotHistory").innerHTML = "";
+
+            document.getElementById("distance").value = "close";
+
+            document.getElementById("attempts").value = "25";
+
+            document.getElementById("ability").value = 60;
+
+            document.getElementById("abilityValue").textContent = "60%";
+
+        }
+
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,150 @@
+
+/* General Website Styling */
+body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    color: #333333;
+    margin: 0;
+    line-height: 1.7;
+}
+
+
+/* Welcome Section */
+.hero-section {
+    background: linear-gradient(135deg, #142d4e, #31577d);
+    color: white;
+    padding: 90px 20px;
+}
+
+.hero-section h1 {
+    font-size: 3.5rem;
+    font-weight: 700;
+    margin-bottom: 15px;
+}
+
+.hero-section h2 {
+    font-size: 1.5rem;
+    font-weight: 400;
+}
+
+.hero-label {
+    letter-spacing: 2px;
+    color: #c5d8ec;
+}
+
+.hero-description {
+    max-width: 600px;
+    margin-top: 25px;
+    font-size: 1.1rem;
+}
+
+
+/* Profile Picture */
+.profile-picture {
+    width: 100%;
+    max-width: 350px;
+    height: 450px;
+    object-fit: cover;
+    object-position: center 45%;
+    border-radius: 15px;
+    border: 5px solid white;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+}
+
+
+/* General Sections */
+.section-padding {
+    padding: 75px 0;
+}
+
+.section-title {
+    text-align: center;
+    color: #183653;
+    font-weight: 700;
+    margin-bottom: 40px;
+}
+
+.section-intro {
+    max-width: 850px;
+    margin: auto;
+    text-align: center;
+    font-size: 1.1rem;
+}
+
+
+/* Light Background Sections */
+.light-section {
+    background-color: #f2f5f8;
+}
+
+
+/* Resume Cards */
+.resume-card {
+    background-color: white;
+    padding: 30px;
+    border-radius: 10px;
+    border: 1px solid #e1e6eb;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.05);
+}
+
+.resume-card h3 {
+    color: #244a70;
+    font-size: 1.35rem;
+    font-weight: 650;
+}
+
+
+/* Skills */
+.skill-card {
+    background-color: white;
+    border: 1px solid #dce3ea;
+    border-radius: 8px;
+    padding: 20px;
+    text-align: center;
+    font-weight: 600;
+    color: #244a70;
+    transition: 0.2s;
+}
+
+.skill-card:hover {
+    background-color: #244a70;
+    color: white;
+    transform: translateY(-4px);
+}
+
+
+/* Navigation */
+.navbar-brand {
+    letter-spacing: 0.5px;
+}
+
+
+/* Footer */
+.footer {
+    background-color: #142d4e;
+    color: white;
+    padding: 30px 0;
+}
+
+.footer p {
+    margin: 5px;
+}
+
+
+/* Mobile Screen Adjustments */
+@media (max-width: 768px) {
+
+    .hero-section {
+        text-align: center;
+        padding: 65px 20px;
+    }
+
+    .hero-section h1 {
+        font-size: 2.5rem;
+    }
+
+    .profile-picture {
+        height: 380px;
+        max-width: 280px;
+    }
+
+}
